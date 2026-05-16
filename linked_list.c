@@ -28,6 +28,7 @@ TList *getPersonality(FILE *f) {
   rewind(f);
   TList *head = malloc(sizeof(TList));
   head->prev = NULL;
+  head->next = NULL;
   TList *node = head;
   char info[500];
 
@@ -85,6 +86,7 @@ TList *getPersonality(FILE *f) {
     strcpy(new_node->name, name);
     strcpy(new_node->definition, def);
     new_node->prev = node;
+    new_node->next = NULL;
     node->next = new_node;
     node = new_node;
     for (int k = 0; k < 150; k++)
@@ -165,6 +167,7 @@ TList *getDatePersonality(FILE *f) {
     strcpy(something->DoB, date_birth);
     strcpy(something->DoD, date_death);
     something->next = NULL;
+    something->prev = node;
     node->next = something;
     node = node->next;
   }
@@ -468,6 +471,8 @@ TList *copyNode(TList *node) {
   strcpy(new_node->definition, node->definition);
   strcpy(new_node->DoB, node->DoB);
   strcpy(new_node->DoD, node->DoD);
+  new_node->next = NULL;
+  new_node->prev = NULL;
   return new_node;
 }
 // assuming that the word is going to be the year of death +
