@@ -1,0 +1,95 @@
+--- linked_list.c
++++ linked_list.c
+@@ -84,6 +84,7 @@
+     TList *new_node = malloc(sizeof(TList));
+     strcpy(new_node->name, name);
+     strcpy(new_node->definition, def);
++    new_node->next = NULL;
+     new_node->prev = node;
+     node->next = new_node;
+     node = new_node;
+@@ -93,6 +94,7 @@
+       def[k] = '\0';
+   }
+   TList *new_head = head->next;
++  if (new_head) new_head->prev = NULL;
+   free(head);
+   return new_head;
+ }
+@@ -165,6 +167,7 @@
+     strcpy(something->DoB, date_birth);
+     strcpy(something->DoD, date_death);
+     something->next = NULL;
++    something->prev = node;
+     node->next = something;
+     node = node->next;
+   }
+@@ -172,6 +175,7 @@
+   TList *new_head = head->next;
++  if (new_head) new_head->prev = NULL;
+   free(head);
+   return new_head;
+ }
+@@ -279,7 +283,7 @@
+   return head;
+ }
+ TList *sortWords(TList *syn) {
+-  if (syn->next == NULL) {
++  if (syn == NULL || syn->next == NULL) {
+     return syn;
+   }
+   TList *head2 = split(syn);
+@@ -289,7 +293,7 @@
+ }
+ 
+ TList *sortWords2(TList *syn) {
+-  if (syn->next == NULL) {
++  if (syn == NULL || syn->next == NULL) {
+     return syn;
+   }
+   TList *head2 = split(syn);
+@@ -301,7 +305,7 @@
+ }
+ 
+ TList *sortPersonality(TList *syn) {
+-  if (syn->next == NULL) {
++  if (syn == NULL || syn->next == NULL) {
+     return syn;
+   }
+   TList *head2 = split(syn);
+@@ -643,10 +647,13 @@
+   head->prev = NULL;
+ 
+   while ((new_a != NULL) && (new_s != NULL)) {
+-    if (strcmp(new_s->name, new_a->name) > 0) {
+-      new_s = new_s->next;
+-    } else if (strcmp(new_s->name, new_a->name) < 0) {
+-      new_a = new_a->next;
++    int cmp = strcmp(new_s->name, new_a->name);
++    if (cmp > 0) {
++      new_a = new_a->next;
++      continue;
++    } else if (cmp < 0) {
++      new_s = new_s->next;
++      continue;
+     }
+ 
+     TList *new_node = malloc(sizeof(TList));
+@@ -682,10 +689,13 @@
+   head->prev = NULL;
+ 
+   while ((new_a != NULL) && (new_s != NULL)) {
+-    if (strcmp(new_s->name, new_a->name) > 0) {
+-      new_s = new_s->next;
+-    } else if (strcmp(new_s->name, new_a->name) < 0) {
+-      new_a = new_a->next;
++    int cmp = strcmp(new_s->name, new_a->name);
++    if (cmp > 0) {
++      new_a = new_a->next;
++      continue;
++    } else if (cmp < 0) {
++      new_s = new_s->next;
++      continue;
+     }
+ 
+     TList *new_node = malloc(sizeof(TList));
